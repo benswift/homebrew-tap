@@ -15,7 +15,11 @@ class CyrusSaslXoauth2 < Formula
   uses_from_macos "cyrus-sasl"
 
   def install
-    sasl_prefix = OS.mac? ? MacOS.sdk_path/"usr" : formula_opt_prefix("cyrus-sasl")
+    sasl_prefix = if OS.mac?
+      MacOS.sdk_path/"usr"
+    else
+      formula_opt_prefix("cyrus-sasl")
+    end
     # The plugin entry points fall off the end instead of returning their
     # result, which libsasl2 checks. Fixed upstream after v0.2, the latest tag:
     # https://github.com/moriyoshi/cyrus-sasl-xoauth2/commit/a0d05939c6da485a99cb92f628194f8b4e94a19d
