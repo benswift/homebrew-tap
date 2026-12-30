@@ -5,7 +5,11 @@ A Homebrew tap for OAuth2 (XOAUTH2) IMAP with `mbsync` on macOS: the
 SASL plugin, which homebrew-core doesn't package. With it, homebrew-core's own
 bottled `isync` can sync Office365 or Gmail.
 
-## Install
+Other distros (Arch, Alpine, FreeBSD, MacPorts) package the plugin; this tap is
+a stop-gap until homebrew-core does
+([Homebrew discussion #6520](https://github.com/orgs/Homebrew/discussions/6520)).
+
+## Setup
 
 ```sh
 brew install isync benswift/tap/cyrus-sasl-xoauth2
@@ -45,13 +49,6 @@ launchd job it generates doesn't pass `SASL_PATH`. Running
 afterwards in your login session; it doesn't survive a reboot, so put it in a
 login item or run `mbsync` from your own launchd job with `SASL_PATH` in its
 `EnvironmentVariables`.
-
-## Background
-
-See
-[Homebrew discussion #6520](https://github.com/orgs/Homebrew/discussions/6520).
-Other distros (Arch, Alpine, FreeBSD, MacPorts) package the plugin; this tap is
-a stop-gap until homebrew-core does.
 
 ## Licence
 
