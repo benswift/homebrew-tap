@@ -19,9 +19,9 @@ plugins, wherever `mbsync` runs (your shell profile, and the
 export SASL_PATH="$(brew --prefix)/opt/cyrus-sasl-xoauth2/lib/sasl2:/usr/lib/sasl2"
 ```
 
-The order matters. macOS's libsasl2 ships its own XOAUTH2 mechanism, which
-`mbsync` can't use (it fails with `Unable to find a callback: 18948`); listing
-this plugin's directory first makes SASL pick it instead.
+The plugin's directory has to come first, because macOS's libsasl2 ships its own
+XOAUTH2 mechanism, which `mbsync` can't use (it fails with
+`Unable to find a callback: 18948`).
 
 You still supply and refresh the OAuth2 tokens yourself (e.g. via
 `mutt_oauth2.py`) and set `AuthMech XOAUTH2` in your `.mbsyncrc`. To check it
