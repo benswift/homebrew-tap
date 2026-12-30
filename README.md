@@ -31,8 +31,8 @@ works, `mbsync -V -l <channel>` should report
 ## Upgrading from `benswift/tap/isync`
 
 This tap used to ship its own `isync`, built against a bundled Cyrus SASL. That
-is no longer needed: homebrew-core's `isync` bottle already links macOS's SASL,
-and only the plugin was ever missing. `brew update` hands an installed `isync`
+is no longer needed, because homebrew-core's `isync` bottle already links
+macOS's SASL and only lacks the plugin. `brew update` hands an installed `isync`
 back to homebrew-core, and `brew upgrade` then pours core's bottle and replaces
 the old bundled SASL with the plugin alone. Set `SASL_PATH` as above, or the
 XOAUTH2 accounts will fail to authenticate.
