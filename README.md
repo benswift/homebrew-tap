@@ -52,3 +52,7 @@ See
 [Homebrew discussion #6520](https://github.com/orgs/Homebrew/discussions/6520).
 Other distros (Arch, Alpine, FreeBSD, MacPorts) package the plugin; this tap is
 a stop-gap until homebrew-core does.
+
+## Licence
+
+[MIT](LICENSE)
